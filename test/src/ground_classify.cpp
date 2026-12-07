@@ -11,14 +11,14 @@ extern "C" void ground_classify(
     float height_threshold,
     unsigned char *labels
 ) {
-#pragma HLS INTERFACE m_axi port=x offset=slave bundle=gmem0
-#pragma HLS INTERFACE m_axi port=y offset=slave bundle=gmem1
-#pragma HLS INTERFACE m_axi port=z offset=slave bundle=gmem2
-#pragma HLS INTERFACE m_axi port=labels offset=slave bundle=gmem3
-#pragma HLS INTERFACE s_axilite port=num_points bundle=control
-#pragma HLS INTERFACE s_axilite port=cell_size bundle=control
-#pragma HLS INTERFACE s_axilite port=height_threshold bundle=control
-#pragma HLS INTERFACE s_axilite port=return bundle=control
+#pragma HLS INTERFACE m_axi port=x offset=slave bundle=gmem0 depth=4096
+#pragma HLS INTERFACE m_axi port=y offset=slave bundle=gmem1 depth=4096
+#pragma HLS INTERFACE m_axi port=z offset=slave bundle=gmem2 depth=4096
+#pragma HLS INTERFACE m_axi port=labels offset=slave bundle=gmem3 depth=4096
+#pragma HLS INTERFACE s_axilite port=num_points
+#pragma HLS INTERFACE s_axilite port=cell_size
+#pragma HLS INTERFACE s_axilite port=height_threshold
+#pragma HLS INTERFACE s_axilite port=return
 
     if (num_points <= 0 || num_points > MAX_POINTS ||
         cell_size <= 0.0f || height_threshold < 0.0f)

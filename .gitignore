@@ -23,3 +23,7 @@ datasets/
 
 # Generated experimental outputs
 /results/
+
+# Vitis generated files
+/.ipcache/
+/vitis_hls.log
