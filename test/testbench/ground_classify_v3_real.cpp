@@ -114,7 +114,7 @@ Metrics evaluate(
     std::vector<unsigned char> predictions(MAX_POINTS);
 
     cell_ids.reserve(MAX_POINTS);
-    
+
     z.reserve(MAX_POINTS);
     indices.reserve(MAX_POINTS);
 
