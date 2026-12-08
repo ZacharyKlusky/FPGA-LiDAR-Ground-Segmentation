@@ -14,6 +14,7 @@ static double h2d_ms = 0;
 static double execution_ms = 0;
 static double d2h_ms = 0;
 static double cpu_ms = 0;
+static double validation_ms = 0;
 static uint64_t mismatches = 0;
 static uint64_t tested_points = 0;
 
@@ -72,6 +73,7 @@ public:
         execution_ms += elapsed(t1, t2);
         d2h_ms += elapsed(t2, t3);
 
+        auto v0 = FPGAClock::now();
         std::vector<unsigned char> reference(n);
 
         auto c0 = FPGAClock::now();
@@ -89,6 +91,7 @@ public:
         }
 
         tested_points += n;
+        validation_ms += elapsed(v0, FPGAClock::now());
     }
 
     static double elapsed(FPGAClock::time_point a,
@@ -110,7 +113,9 @@ extern "C" void fpga_ground_classify(
 
 #define ground_classify fpga_ground_classify
 #define main evaluation_main
+#define FPGA_EVALUATION
 #include "../test/testbench/ground_classify_real.cpp"
+#undef FPGA_EVALUATION
 #undef main
 #undef ground_classify
 
@@ -142,6 +147,29 @@ int main(int argc, char** argv) {
         std::cout << "Device-to-host (ms): " << d2h_ms << '\n';
         std::cout << "Total FPGA offload (ms): "
                   << h2d_ms + execution_ms + d2h_ms << '\n';
+
+        const double offload_ms =
+            h2d_ms + execution_ms + d2h_ms;
+
+        std::cout << "Validation overhead (ms): "
+                  << validation_ms << '\n';
+
+        if (execution_ms > 0)
+            std::cout << "CPU / FPGA launch+execution speedup: "
+                      << cpu_ms / execution_ms << "x\n";
+
+        if (offload_ms > 0) {
+            std::cout << "CPU / FPGA offload speedup: "
+                      << cpu_ms / offload_ms << "x\n";
+            std::cout << "FPGA offload throughput (points/s): "
+                      << tested_points * 1000.0 / offload_ms
+                      << '\n';
+        }
+
+        if (cpu_ms > 0)
+            std::cout << "CPU kernel throughput (points/s): "
+                      << tested_points * 1000.0 / cpu_ms
+                      << '\n';
 
         if (rc != 0)
             return rc;

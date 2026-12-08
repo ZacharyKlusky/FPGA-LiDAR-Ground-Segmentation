@@ -83,6 +83,9 @@ Metrics evaluate(
     float threshold
 ) {
     Metrics m;
+#ifdef FPGA_EVALUATION
+    double frame_validation_before = validation_ms;
+#endif
     auto total_start = Clock::now();
 
     using Cell = std::pair<int, int>;
@@ -117,6 +120,9 @@ Metrics evaluate(
         if (indices.empty())
             return;
 
+#ifdef FPGA_EVALUATION
+        double validation_before = validation_ms;
+#endif
         auto start = Clock::now();
 
         ground_classify(
@@ -131,6 +137,9 @@ Metrics evaluate(
             std::chrono::duration<double, std::milli>(
                 end - start).count();
 
+#ifdef FPGA_EVALUATION
+        m.kernel_ms -= validation_ms - validation_before;
+#endif
         ++m.batches;
 
         for (size_t j = 0; j < indices.size(); ++j) {
@@ -179,6 +188,9 @@ Metrics evaluate(
         std::chrono::duration<double, std::milli>(
             Clock::now() - total_start).count();
 
+#ifdef FPGA_EVALUATION
+    m.total_ms -= validation_ms - frame_validation_before;
+#endif
     return m;
 }
 
@@ -253,7 +265,11 @@ int main(int argc, char** argv) {
             << "Frame,TP,TN,FP,FN,Ignored,"
             << "Accuracy(%),Precision(%),Recall(%),"
             << "F1(%),IoU(%),Batches,"
+#ifdef FPGA_EVALUATION
+            << "OffloadFPGA(ms),TotalFPGA(ms)\n";
+#else
             << "KernelCPU(ms),TotalCPU(ms)\n";
+#endif
 
         Metrics total;
 
