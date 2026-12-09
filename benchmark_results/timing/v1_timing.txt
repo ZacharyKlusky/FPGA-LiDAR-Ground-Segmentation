@@ -1,0 +1,25 @@
+Architecture: v1
+
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.016        0.000                      0               456905        0.006        0.000                      0               455122        0.000        0.000                       0                190648  
+
+
+
+All user specified timing constraints are met.
+
+   Frequency: 450 MHz
+   Name:      KERNEL_CLK
+   Frequency: 500 MHz
+   Name:      DATA_CLK
+   Frequency: 200 MHz
+   Requested Freq: 200 MHz
+   Achieved Freq:  200 MHz
+   Requested Freq: 500 MHz
+   Achieved Freq:  500 MHz
+
+INFO: [v++ 60-791] Total elapsed time: 1h 43m 6s

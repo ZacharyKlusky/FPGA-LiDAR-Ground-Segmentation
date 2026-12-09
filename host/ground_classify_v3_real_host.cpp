@@ -149,7 +149,7 @@ int main(int argc, char** argv) {
         const double offload_ms =
             h2d_ms + execution_ms + d2h_ms;
 
-        std::cout << "\nV2 FPGA evaluation summary:\n";
+        std::cout << "\nV3 FPGA evaluation summary:\n";
         std::cout << "Tested points: " << tested_points << '\n';
         std::cout << "CPU/FPGA mismatches: " << mismatches << '\n';
         std::cout << "CPU kernel (ms): " << cpu_ms << '\n';
