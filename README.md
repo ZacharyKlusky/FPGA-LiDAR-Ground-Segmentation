@@ -69,7 +69,7 @@ Every measured FPGA run matched its CPU reference.
 ![LiDAR ground removal](docs/figures/frame_000004_ground_removal.png)
 
 Representative V3 CPU segmentation of SemanticKITTI frame 000004.
-Physical FPGA validation confirmed identical CPU and FPGA predictions.
+Physical FPGA validation produced zero mismatches against the CPU references.
 
 See [visualization results and reproduction instructions](docs/VISUALIZATION.md)
 for classification comparisons, spatial error analysis and additional frames.
@@ -102,6 +102,30 @@ Launch and execution timing includes XRT runtime overhead.
 Application processing excludes dataset loading and initial FPGA
 programming. CPU-reference validation overhead is excluded from
 reported FPGA processing times.
+
+## Live Demonstration
+
+On a configured physical U280 host with the dataset, executables
+and existing bitstreams available, run:
+
+    ./scripts/demo.sh
+
+The demonstration runs synthetic correctness tests, CPU evaluation,
+physical FPGA evaluation, classification validation and a performance
+summary for all three architectures.
+
+Alternative modes:
+
+    ./scripts/demo.sh --quick
+    ./scripts/demo.sh --cpu-only
+    ./scripts/demo.sh --quick --cpu-only
+
+The complete demonstration was execution-tested on December 9, 2026,
+and completed in 13.903 seconds on pc155. The quick physical V3
+demonstration completed in 4.509 seconds.
+
+See [demonstration instructions](docs/DEMO.md) for prerequisites
+and interpretation of the output.
 
 ## Documentation
 

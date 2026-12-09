@@ -1,0 +1,26 @@
+System Configuration
+  OS Name              : Linux
+  Release              : 5.15.0-203-generic
+  Version              : #213-Ubuntu SMP Fri Oct 23 13:21:06 UTC 2026
+  Machine              : x86_64
+  CPU Cores            : 64
+  Memory               : 192025 MB
+  Distribution         : Ubuntu 22.04.2 LTS
+  GLIBC                : 2.35
+  Model                : PowerEdge R740xd
+
+XRT
+  Version              : 2.16.204
+  Branch               : 2023.2
+  Hash                 : fa4c0045003fed0acea4593788dce5ef6d0b66ee
+  Hash Date            : 2023-10-11 23:45:57
+  XOCL                 : 2.16.204, fa4c0045003fed0acea4593788dce5ef6d0b66ee
+  XCLMGMT              : 2.16.204, fa4c0045003fed0acea4593788dce5ef6d0b66ee
+
+Devices present
+BDF             :  Shell                            Logic UUID                            Device ID       Device Ready*
+-------------------------------------------------------------------------------------------------------------------------
+[0000:3b:00.1]  :  xilinx_u280_gen3x16_xdma_base_1  283BAB8F-654D-8674-968F-4DA57F7FA5D7  user(inst=128)  Yes
+
+
+* Devices that are not ready will have reduced functionality when using XRT tools

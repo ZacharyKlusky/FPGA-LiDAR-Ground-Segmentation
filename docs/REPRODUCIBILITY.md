@@ -187,6 +187,19 @@ CSV validation, plotting dependencies and figure generation.
 
 Visualization requires no additional FPGA hardware builds.
 
+## Unified Demonstration
+
+After completing the standalone correctness test builds, dataset
+setup, hardware builds and host builds described above, run:
+
+    ./scripts/demo.sh
+
+The demonstration reuses existing hardware bitstreams and executables.
+It does not perform hardware compilation.
+
+See [DEMO.md](DEMO.md) for available modes, expected results and
+recorded demonstration evidence.
+
 ## Generated Artifacts
 
 The repository excludes datasets, hardware bitstreams, large

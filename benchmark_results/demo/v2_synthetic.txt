@@ -1,0 +1,11 @@
+Original synthetic | Points: 9 | Cells: 4 | Mismatches: 0 | PASS
+Single point | Points: 1 | Cells: 1 | Mismatches: 0 | PASS
+Single cell | Points: 4096 | Cells: 1 | Mismatches: 0 | PASS
+Unique cells | Points: 4096 | Cells: 4096 | Mismatches: 0 | PASS
+Randomized | Points: 100 | Cells: 88 | Mismatches: 0 | PASS
+Randomized | Points: 1000 | Cells: 370 | Mismatches: 0 | PASS
+Randomized | Points: 4096 | Cells: 399 | Mismatches: 0 | PASS
+Threshold boundary | Points: 5 | Cells: 1 | Mismatches: 0 | PASS
+
+Tests passed: 8
+Tests failed: 0

@@ -1,0 +1,9 @@
+Original synthetic: points=9, cells=4, mismatches=0 - PASS
+Single point: points=1, cells=1, mismatches=0 - PASS
+Threshold boundary: points=5, cells=1, mismatches=0 - PASS
+Single full-capacity cell: points=4096, cells=1, mismatches=0 - PASS
+4096 unique cells: points=4096, cells=4096, mismatches=0 - PASS
+Random contiguous cells: points=100, cells=7, mismatches=0 - PASS
+Random contiguous cells: points=1000, cells=53, mismatches=0 - PASS
+Random contiguous cells: points=4096, cells=251, mismatches=0 - PASS
+ALL TESTS PASSED

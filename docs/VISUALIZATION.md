@@ -9,9 +9,11 @@ NumPy and Matplotlib.
 The exporter preserves the existing spatial grouping, batching,
 classification algorithm and SemanticKITTI ground-truth mapping.
 
-These figures show CPU-generated V3 predictions. Physical FPGA
-evaluation independently confirmed identical V3 CPU and FPGA
-predictions across the evaluated dataset.
+These figures show CPU-generated V3 predictions. Physical V3
+FPGA evaluation produced zero pointwise mismatches against the
+V2 CPU reference. V2 and V3 CPU implementations also passed
+synthetic equivalence tests and produced identical aggregate
+classification metrics on the evaluated dataset.
 
 ## Selected Figures
 

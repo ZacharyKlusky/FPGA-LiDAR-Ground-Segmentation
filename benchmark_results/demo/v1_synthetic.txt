@@ -1,0 +1,10 @@
+Point 0 z=0 expected=1 actual=1
+Point 1 z=0.1 expected=1 actual=1
+Point 2 z=1.5 expected=0 actual=0
+Point 3 z=0.2 expected=1 actual=1
+Point 4 z=1.2 expected=0 actual=0
+Point 5 z=-0.1 expected=1 actual=1
+Point 6 z=0.8 expected=0 actual=0
+Point 7 z=0 expected=1 actual=1
+Point 8 z=0.2 expected=1 actual=1
+PASS: All ground classification tests passed
