@@ -180,6 +180,13 @@ and real-world parameter sweep commands.
 The historical README also contains the original voxel-grouping
 test and external reference software build instructions.
 
+## Reproduce Visualizations
+
+See [VISUALIZATION.md](VISUALIZATION.md) for prediction export,
+CSV validation, plotting dependencies and figure generation.
+
+Visualization requires no additional FPGA hardware builds.
+
 ## Generated Artifacts
 
 The repository excludes datasets, hardware bitstreams, large

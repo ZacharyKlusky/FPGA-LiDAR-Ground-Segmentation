@@ -4,7 +4,7 @@
 **Team:** Zachary Klusky and Kevin Kuzmeski
 **Platform:** AMD Alveo U280
 **Toolchain:** Vitis, Vivado and Vitis HLS 2023.2
-**Last updated:** December 8, 2026
+**Last updated:** December 9, 2026
 
 ## Project Overview
 
@@ -64,6 +64,16 @@ The selected parameters are a 2.0 m cell size and a 0.2 m height threshold.
 All architectures produced identical aggregate classification metrics.
 Every measured FPGA run matched its CPU reference.
 
+## Visual Results
+
+![LiDAR ground removal](docs/figures/frame_000004_ground_removal.png)
+
+Representative V3 CPU segmentation of SemanticKITTI frame 000004.
+Physical FPGA validation confirmed identical CPU and FPGA predictions.
+
+See [visualization results and reproduction instructions](docs/VISUALIZATION.md)
+for classification comparisons, spatial error analysis and additional frames.
+
 ## Performance Results
 
 Times are milliseconds for all ten scans, reported as the median
@@ -97,6 +107,7 @@ reported FPGA processing times.
 
 - [Architecture and implementation](docs/ARCHITECTURE.md)
 - [Experimental results and analysis](docs/RESULTS.md)
+- [Visualization results and workflow](docs/VISUALIZATION.md)
 - [Build and execution instructions](docs/REPRODUCIBILITY.md)
 - [Presentation and report guide](docs/PRESENTATION_GUIDE.md)
 - [References and attribution](docs/REFERENCES.md)
